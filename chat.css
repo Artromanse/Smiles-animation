@@ -214,6 +214,9 @@ body {
 }
 
 .rate {
+  --rate-face-head: #ffca48;
+  --rate-face-feature: #2a2a29;
+  --rate-face-star: #fc8507;
   position: relative;
   display: grid;
   place-items: center;
@@ -223,6 +226,13 @@ body {
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+
+/* После выбора оценки — невыбранные в серой палитре, как в макете */
+.rates--picked .rate:not([aria-checked="true"]):not(:hover):not(:focus-visible) {
+  --rate-face-head: var(--icon-disabled);
+  --rate-face-feature: var(--text-disabled);
+  --rate-face-star: var(--icon-disabled);
 }
 
 /* UFO Tooltip — https://figma.com/design/GXLbnnI1UhC0M7hPtR0XZz node 83:84 */
@@ -279,21 +289,35 @@ body {
   transition: transform 180ms cubic-bezier(.2, .8, .2, 1);
 }
 
+.face__head,
+.face__eyes path,
+.face__brows path,
+.face__mouth,
+.face__mouth--idle,
+.face__stars path {
+  transition: fill 180ms ease, stroke 180ms ease;
+}
+
 .face__head {
-  fill: #ffca48;
+  fill: var(--rate-face-head);
 }
 
 .face__eyes path,
 .face__brows path,
 .face__mouth,
 .face__mouth--idle {
-  fill: #2a2a29;
+  fill: var(--rate-face-feature);
 }
 
 .face__stars path {
-  fill: #fc8507;
+  fill: var(--rate-face-star);
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.face__eyes--happy path,
+.face--sad .face__eye--happy {
+  stroke: var(--rate-face-feature);
 }
 
 .face__mouth--hot,
@@ -307,9 +331,12 @@ body {
 }
 
 .rate:hover .face,
-.rate:focus-visible .face,
-.rate[aria-checked="true"] .face {
+.rate:focus-visible .face {
   transform: scale(1.12);
+}
+
+.rate[aria-checked="true"] .face {
+  transform: scale(1);
 }
 
 .rate:hover .face--angry,

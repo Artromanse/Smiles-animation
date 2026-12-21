@@ -1,4 +1,5 @@
 const rates = [...document.querySelectorAll(".rate")];
+const ratesGroup = document.querySelector(".rates");
 const status = document.getElementById("feedbackStatus");
 const input = document.getElementById("message");
 const send = document.getElementById("send");
@@ -11,6 +12,7 @@ function setScore(score) {
     rate.setAttribute("aria-checked", selected ? "true" : "false");
   });
   const chosen = rates.find((rate) => rate.dataset.score === String(score));
+  ratesGroup.classList.add("rates--picked");
   status.hidden = false;
   status.textContent = `Спасибо, оценка: ${chosen.dataset.label.toLowerCase()}`;
 }
