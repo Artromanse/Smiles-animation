@@ -2,7 +2,10 @@
 
 Прототип экрана «Чат с ботом» с оценкой качества обслуживания.
 
-## Как открыть
+**Открыть прототип:** [artromanse.github.io/Smiles-animation](https://artromanse.github.io/Smiles-animation/)  
+**Код:** [github.com/Artromanse/Smiles-animation](https://github.com/Artromanse/Smiles-animation)
+
+## Как открыть локально
 
 Из папки `чат`:
 
