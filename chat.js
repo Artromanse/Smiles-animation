@@ -1,6 +1,6 @@
 const rates = [...document.querySelectorAll(".rate")];
 const ratesGroup = document.querySelector(".rates");
-const status = document.getElementById("feedbackStatus");
+const feedbackTitle = document.getElementById("feedbackTitle");
 const input = document.getElementById("message");
 const send = document.getElementById("send");
 const thread = document.getElementById("thread");
@@ -11,10 +11,8 @@ function setScore(score) {
     const selected = rate.dataset.score === String(score);
     rate.setAttribute("aria-checked", selected ? "true" : "false");
   });
-  const chosen = rates.find((rate) => rate.dataset.score === String(score));
   ratesGroup.classList.add("rates--picked");
-  status.hidden = false;
-  status.textContent = `Спасибо, оценка: ${chosen.dataset.label.toLowerCase()}`;
+  feedbackTitle.textContent = "Спасибо за обратную связь!";
 }
 
 rates.forEach((rate) => {
@@ -33,8 +31,9 @@ rates.forEach((rate) => {
 });
 
 document.getElementById("endChat").addEventListener("click", () => {
-  status.hidden = false;
-  status.textContent = "Разговор завершён. Можно поставить оценку.";
+  if (!ratesGroup.classList.contains("rates--picked")) {
+    feedbackTitle.textContent = "Разговор завершён. Можно поставить оценку.";
+  }
 });
 
 document.getElementById("keepChat").addEventListener("click", () => {
