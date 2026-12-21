@@ -12,7 +12,8 @@ function setScore(score) {
     rate.setAttribute("aria-checked", selected ? "true" : "false");
   });
   ratesGroup.classList.add("rates--picked");
-  feedbackTitle.textContent = "Спасибо за обратную связь!";
+  feedbackTitle.innerHTML =
+    "Спасибо за обратную связь!<br>Нам важно ваше мнение";
   feedbackTitle.classList.add("feedback__title--thanks");
 }
 
