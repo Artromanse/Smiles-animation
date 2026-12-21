@@ -14,7 +14,6 @@ function setScore(score) {
   ratesGroup.classList.add("rates--picked");
   feedbackTitle.innerHTML =
     "Спасибо за обратную связь!<br>Нам важно ваше мнение";
-  feedbackTitle.classList.add("feedback__title--thanks");
 }
 
 rates.forEach((rate) => {
@@ -35,7 +34,6 @@ rates.forEach((rate) => {
 document.getElementById("endChat").addEventListener("click", () => {
   if (!ratesGroup.classList.contains("rates--picked")) {
     feedbackTitle.textContent = "Разговор завершён. Можно поставить оценку.";
-    feedbackTitle.classList.remove("feedback__title--thanks");
   }
 });
 
