@@ -199,6 +199,10 @@ body {
   text-align: center;
 }
 
+.feedback__title--thanks {
+  font-weight: 700;
+}
+
 .rates {
   display: flex;
   gap: var(--spaces-large);
