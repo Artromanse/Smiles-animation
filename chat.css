@@ -1,0 +1,511 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--background-tertiary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 100%);
+  min-height: 100vh;
+  background: var(--background-primary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 47px;
+  padding: 10px var(--spaces-medium);
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--stroke-border-light);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+
+.icon-btn img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spaces-large);
+  padding: 16px 12px 88px;
+  overflow: auto;
+}
+
+.msg {
+  display: grid;
+  gap: 4px;
+}
+
+.msg--in {
+  grid-template-columns: 40px 1fr;
+  width: min(336px, 100%);
+}
+
+.msg--out {
+  justify-items: end;
+  margin-left: auto;
+  width: min(240px, 100%);
+}
+
+.ava {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--background-brand-main);
+  color: var(--text-primary-inverse);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.bubble {
+  padding: 12px;
+  background: var(--background-secondary);
+  box-shadow: var(--shadow-plate);
+}
+
+.msg--in .bubble {
+  border-radius: 12px 12px 12px 0;
+}
+
+.msg--out .bubble {
+  background: var(--background-info-main);
+  color: var(--text-primary-inverse);
+  border-radius: 12px 12px 0 12px;
+}
+
+.bubble p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.hint {
+  margin-top: 12px !important;
+  color: var(--text-tertiary);
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 var(--spaces-medium);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn--secondary {
+  color: var(--text-primary);
+  background: var(--background-primary);
+}
+
+.btn--secondary:hover {
+  box-shadow: inset 0 0 0 50px var(--transparency-dark-4);
+}
+
+.btn--secondary:active {
+  box-shadow: 0 0 0 3px var(--transparency-dark-6);
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.rate:focus-visible,
+.composer__send:focus-visible,
+.composer input:focus-visible {
+  outline: 2px solid var(--stroke-border-dark);
+  outline-offset: 2px;
+}
+
+.meta {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.msg--in .meta {
+  grid-column: 2;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spaces-large);
+  width: min(326px, 100%);
+}
+
+.feedback__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.feedback__status {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.rates {
+  display: flex;
+  gap: var(--spaces-large);
+  align-items: center;
+}
+
+.rate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* UFO Tooltip — https://figma.com/design/GXLbnnI1UhC0M7hPtR0XZz node 83:84 */
+.ufo-tooltip {
+  position: absolute;
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  max-width: 360px;
+  min-height: 36px;
+  padding: var(--spaces-small) var(--spaces-medium);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary-inverse);
+  color: var(--text-primary-inverse);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity var(--transition-fast);
+}
+
+.ufo-tooltip--top {
+  bottom: calc(100% + var(--spaces-small));
+}
+
+.ufo-tooltip--top::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top-color: var(--background-primary-inverse);
+  transform: translateX(-50%);
+}
+
+.rate:hover .ufo-tooltip,
+.rate:focus-visible .ufo-tooltip {
+  opacity: 1;
+}
+
+.face {
+  display: block;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+  transform-origin: 50% 60%;
+  transition: transform 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.face__head {
+  fill: #ffca48;
+}
+
+.face__eyes path,
+.face__brows path,
+.face__mouth,
+.face__mouth--idle {
+  fill: #2a2a29;
+}
+
+.face__stars path {
+  fill: #fc8507;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.face__mouth--hot,
+.face__eyes--happy,
+.face--sad .face__eye--happy {
+  opacity: 0;
+}
+
+.face--sad .face__eye--happy {
+  fill: none;
+}
+
+.rate:hover .face,
+.rate:focus-visible .face,
+.rate[aria-checked="true"] .face {
+  transform: scale(1.12);
+}
+
+.rate:hover .face--angry,
+.rate:focus-visible .face--angry,
+.rate[aria-checked="true"] .face--angry {
+  animation: angry-shake 420ms ease;
+}
+
+.rate:hover .face--angry .face__mouth--idle,
+.rate:focus-visible .face--angry .face__mouth--idle,
+.rate[aria-checked="true"] .face--angry .face__mouth--idle,
+.rate:hover .face--sad .face__eye--right.face__eye--idle,
+.rate:focus-visible .face--sad .face__eye--right.face__eye--idle,
+.rate[aria-checked="true"] .face--sad .face__eye--right.face__eye--idle {
+  opacity: 0;
+}
+
+.rate:hover .face--sad .face__eye--happy,
+.rate:focus-visible .face--sad .face__eye--happy,
+.rate[aria-checked="true"] .face--sad .face__eye--happy {
+  opacity: 1;
+}
+
+.rate:hover .face--smile .face__eyes--idle,
+.rate:focus-visible .face--smile .face__eyes--idle,
+.rate[aria-checked="true"] .face--smile .face__eyes--idle,
+.rate:hover .face--smile .face__mouth--idle,
+.rate:focus-visible .face--smile .face__mouth--idle,
+.rate[aria-checked="true"] .face--smile .face__mouth--idle,
+.rate:hover .face--love .face__mouth--idle,
+.rate:focus-visible .face--love .face__mouth--idle,
+.rate[aria-checked="true"] .face--love .face__mouth--idle {
+  opacity: 0;
+}
+
+.rate:hover .face--angry .face__mouth--hot,
+.rate:focus-visible .face--angry .face__mouth--hot,
+.rate[aria-checked="true"] .face--angry .face__mouth--hot,
+.rate:hover .face--smile .face__eyes--happy,
+.rate:focus-visible .face--smile .face__eyes--happy,
+.rate[aria-checked="true"] .face--smile .face__eyes--happy,
+.rate:hover .face--smile .face__mouth--hot,
+.rate:focus-visible .face--smile .face__mouth--hot,
+.rate[aria-checked="true"] .face--smile .face__mouth--hot,
+.rate:hover .face--love .face__mouth--hot,
+.rate:focus-visible .face--love .face__mouth--hot,
+.rate[aria-checked="true"] .face--love .face__mouth--hot {
+  opacity: 1;
+}
+
+.rate:hover .face--sad .face__brows,
+.rate:focus-visible .face--sad .face__brows,
+.rate[aria-checked="true"] .face--sad .face__brows {
+  transform: translateY(8px);
+}
+
+.rate:hover .face--sad .face__mouth,
+.rate:focus-visible .face--sad .face__mouth,
+.rate[aria-checked="true"] .face--sad .face__mouth {
+  transform: translateY(6px) scaleX(1.06);
+}
+
+.face--sad .face__brows,
+.face--sad .face__mouth,
+.face--neutral .face__eyes,
+.face--love .face__stars {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.rate:hover .face--neutral .face__eyes,
+.rate:focus-visible .face--neutral .face__eyes,
+.rate[aria-checked="true"] .face--neutral .face__eyes {
+  animation: blink 700ms ease;
+}
+
+.rate:hover .face--love .face__stars path,
+.rate:focus-visible .face--love .face__stars path,
+.rate[aria-checked="true"] .face--love .face__stars path {
+  animation: star-pulse 700ms ease infinite;
+}
+
+.face--smile .face__eyes,
+.face--smile .face__mouth,
+.face--angry .face__mouth,
+.face--love .face__mouth,
+.face--sad .face__eye--right {
+  transition: opacity 160ms ease;
+}
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--spaces-small);
+  align-items: center;
+  padding: var(--spaces-small);
+  background: var(--background-secondary);
+  box-shadow: 0 -1px 8px var(--transparency-dark-8);
+}
+
+.composer__field {
+  display: flex;
+  flex: 1;
+  gap: var(--spaces-small);
+  align-items: center;
+  min-height: 44px;
+  padding: 10px var(--spaces-medium);
+  border-radius: var(--radius-md);
+  background: var(--background-primary-surface);
+}
+
+.composer__field img {
+  width: 20px;
+  height: 20px;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.composer input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.composer input:focus {
+  outline: none;
+}
+
+.composer__send {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--background-disabled);
+  cursor: pointer;
+}
+
+.composer__send:disabled {
+  cursor: default;
+}
+
+.composer__send:not(:disabled) {
+  background: var(--background-brand-main);
+}
+
+.composer__send img {
+  width: 20px;
+  height: 20px;
+}
+
+.composer__send:not(:disabled) img {
+  filter: brightness(0) invert(1);
+}
+
+@keyframes angry-shake {
+  0%, 100% { transform: scale(1.12) rotate(0); }
+  25% { transform: scale(1.12) rotate(-8deg); }
+  75% { transform: scale(1.12) rotate(8deg); }
+}
+
+@keyframes blink {
+  0%, 100% { transform: scaleY(1); }
+  40% { transform: scaleY(0.12); }
+  55% { transform: scaleY(1); }
+}
+
+@keyframes star-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .ufo-tooltip,
+  .btn,
+  .face--sad .face__brows,
+  .face--sad .face__mouth,
+  .face--neutral .face__eyes,
+  .face--love .face__stars,
+  .face--smile .face__eyes,
+  .face--smile .face__mouth,
+  .face--angry .face__mouth,
+  .face--love .face__mouth {
+    animation: none !important;
+    transition: none !important;
+  }
+}

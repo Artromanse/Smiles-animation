@@ -1,0 +1,329 @@
+/* DNS Design System — semantic tokens for the public catalog.
+   Values from foundations + DNS token reference. Use var(--…) only. */
+
+:root {
+  --text-primary: #333333;
+  --text-secondary: #4e4e4e;
+  --text-tertiary: #8c8c8c;
+  --text-disabled: #afafaf;
+  --text-primary-inverse: #ffffff;
+  --text-primary-inverse-2: #ffffff;
+  --text-brand: #fc8507;
+  --text-brand-hover: #ff9741;
+  --text-link: #007de3;
+  --text-input-default: #7d7c7c;
+  --text-input-disabled: #a7a5a5;
+  --text-success: #30b25d;
+  --text-error: #ea3025;
+  --text-warning: #f3b71d;
+  --text-info: #449aff;
+  --text-contrast: #ffffff;
+  --text-warning-inverse: #333333;
+
+  --background-primary: #f7f7f7;
+  --background-secondary: #ffffff;
+  --background-tertiary: #eeeeee;
+  --background-disabled: #f2f2f2;
+  --background-primary-inverse: #333333;
+  --background-brand-main: #ffa319;
+  --background-brand-dark: #fc8507;
+  --background-skeleton: rgba(0, 0, 0, 0.04);
+  --background-info-main: #449aff;
+  --background-info-light: #e9f6fc;
+  --background-success-main: #41d172;
+  --background-success-light: #ebffed;
+  --background-error-main: #ff5c52;
+  --background-error-light: #ffefef;
+  --background-warning-main: #ffc93d;
+  --background-warning-light: #fff7da;
+  --background-input-gray-default: #f7f7f7;
+  --background-input-gray-hover: #eeeeee;
+  --background-input-gray-disabled: #f2f2f2;
+  --background-input-white-default: #ffffff;
+  --background-neutral-light: #eeeeee;
+  --background-primary-surface: #f7f7f7;
+  --background-secondary-surface: #ffffff;
+
+  --icon-primary: #a7a5a5;
+  --icon-primary-inverse: #ffffff;
+  --icon-secondary: #bbbbbb;
+  --icon-disabled: #d2d1d1;
+  --icon-selected: #333333;
+  --icon-hover: #919090;
+  --icon-brand-main: #ffa319;
+  --icon-brand-dark: #fc8507;
+  --icon-link: #007de3;
+  --icon-success-dark: #30b25d;
+  --icon-error: #ff5c52;
+  --icon-warning: #ffc93d;
+  --icon-info-main: #449aff;
+
+  --button-start: #fc8507;
+  --button-end: #ffa218;
+  --controls-selected: #fc8507;
+  --controls-hover-orange: #ff9741;
+  --controls-default-gray: #d2d1d1;
+  --controls-hover-gray: #eae8e8;
+  --controls-disabled: #eae8e8;
+  --controls-icon-selected: #ffffff;
+  --controls-icon-disabled: #d2d1d1;
+
+  --stroke-border: #d9d9d9;
+  --stroke-border-light: #eeeeee;
+  --stroke-divider-light: #eae8e8;
+  --stroke-border-dark: #434242;
+  --stroke-border-hover: #afafaf;
+  --stroke-border-brand: #fc8507;
+  --stroke-border-error: #ff5c52;
+  --stroke-border-info: #3892f7;
+
+  --effects-shadow-plate-floating-shadow: rgba(0, 0, 0, 0.12);
+  --effects-button-orange-shadow-20: rgba(252, 133, 7, 0.2);
+  --effects-button-blue-shadow-18: rgba(0, 125, 227, 0.18);
+  --transparency-dark-4: rgba(0, 0, 0, 0.04);
+  --transparency-dark-6: rgba(0, 0, 0, 0.06);
+  --transparency-dark-8: rgba(0, 0, 0, 0.08);
+  --transparency-dark-10: rgba(0, 0, 0, 0.10);
+  --transparency-white-4: rgba(255, 255, 255, 0.04);
+  --effects-overlay-modal-dark: rgba(0, 0, 0, 0.4);
+  --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-plate-floating: 0 3px 12px var(--effects-shadow-plate-floating-shadow);
+
+  --spaces-tiny: 4px;
+  --spaces-small: 8px;
+  --spaces-medium: 12px;
+  --spaces-large: 16px;
+  --spaces-xl: 20px;
+  --spaces-xxl: 24px;
+  --spaces-xxxl: 28px;
+  --spaces-5xl: 40px;
+  --spaces-6xl: 60px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 100px;
+
+  --font-family: 'PT Sans', sans-serif;
+  --transition-fast: 160ms ease;
+  --duration-timing-expanded: 0.4s;
+  --duration-timing-collapsed: 0.25s;
+  --easing-easing-expanded: ease;
+  --easing-easing-collapsed: ease;
+  --background-wobbler-purple: #f2edff;
+  --background-wobbler-red: #fff0ef;
+  --background-wobbler-green: #ebffed;
+  --background-wobbler-blue: #ddeffc;
+  --background-status-blue: #57a9ff;
+  --background-status-red: #f95757;
+  --background-status-green: #79ca12;
+  --background-tab-fill-default: #f0f0f0;
+  --background-tab-fill-active: #ffffff;
+  --background-switch-circle-disabled: #afafaf;
+  --background-switch-bg: #d9d9d9;
+  --background-searchbar-orange-dark: #fc8507;
+  --background-logo-white: #ffffff;
+  --background-searchbar-input-white: #ffffff;
+  --background-tab-bg: rgba(0, 0, 0, 0.0400);
+  --background-wobbler-orange: #fff5e9;
+  --background-green-light: #00d681;
+  --background-date-range: rgba(255, 247, 218, 0.7000);
+  --background-white-transparency: rgba(255, 255, 255, 0.7000);
+  --background-footer-social-bg: #434242;
+  --background-footer-social-hover: #4e4e4e;
+  --background-club-logo-bg: rgba(0, 0, 0, 0.9000);
+  --background-shop-rating-progress: #ffe24a;
+  --background-tab-hover: rgba(0, 0, 0, 0.1000);
+  --background-section-bg: #d2d1d1;
+  --background-success-secondary: rgba(0, 214, 129, 0.1800);
+  --background-banner-lp: rgba(0, 214, 129, 0.2800);
+  --background-info-dark: #007de3;
+  --background-bonus-progress: #7c4cff;
+  --background-brand-light: #fff5e9;
+  --background-brand-transparent: rgba(252, 133, 7, 0.2000);
+  --background-success-dark: #008f54;
+  --background-info-transparent: rgba(0, 125, 227, 0.1800);
+  --background-success-transparent: rgba(0, 214, 129, 0.1800);
+  --background-error-transparent: rgba(255, 92, 82, 0.2300);
+  --background-error-dark: #d20017;
+  --background-warning-transparent: rgba(255, 247, 218, 0.7000);
+  --background-warning-dark: #d09e04;
+  --background-bonus-dark: #5f00f5;
+  --background-bonus-main: #865dff;
+  --background-bonus-light: #faf4ff;
+  --background-bonus-transparent: rgba(134, 93, 255, 0.2000);
+  --background-neutral-main: #bbbbbb;
+  --background-neutral-dark: #919090;
+  --background-neutral-transparent: rgba(0, 0, 0, 0.1200);
+}
+
+[data-theme='dark'],
+html[data-docs-theme='dark'] .docs-story {
+  --text-primary: #ffffff;
+  --text-secondary: #eeeeee;
+  --text-tertiary: #a7a5a5;
+  --text-disabled: #696868;
+  --text-primary-inverse: #ffffff;
+  --text-primary-inverse-2: #eae8e8;
+  --text-brand: #df7400;
+  --text-brand-hover: #fc8507;
+  --text-link: #007de3;
+  --text-input-default: #7d7c7c;
+  --text-input-disabled: #434242;
+  --text-success: #00be70;
+  --text-error: #ff544b;
+  --text-warning: #ea9200;
+  --text-info: #64a8ff;
+  --text-contrast: #ffffff;
+  --text-warning-inverse: #333333;
+
+  --background-primary: #1f2020;
+  --background-secondary: #181717;
+  --background-tertiary: #434242;
+  --background-disabled: #434242;
+  --background-primary-inverse: #050505;
+  --background-brand-main: #ea9200;
+  --background-brand-dark: #df7400;
+  --background-skeleton: rgba(255, 255, 255, 0.0400);
+  --background-info-main: #0069bf;
+  --background-info-light: #00315e;
+  --background-success-main: #007847;
+  --background-success-light: #00391f;
+  --background-error-main: #d20017;
+  --background-error-light: #490003;
+  --background-warning-main: #d09e04;
+  --background-warning-light: #2a1e00;
+  --background-input-gray-default: #252525;
+  --background-input-gray-hover: #434242;
+  --background-input-gray-disabled: #353535;
+  --background-input-white-default: #1c1c1c;
+  --background-neutral-light: #434242;
+  --background-primary-surface: #333333;
+  --background-secondary-surface: #353535;
+
+  --icon-primary: #7d7c7c;
+  --icon-primary-inverse: #ffffff;
+  --icon-secondary: #696868;
+  --icon-disabled: #4e4e4e;
+  --icon-selected: #eeeeee;
+  --icon-hover: #919090;
+  --icon-brand-main: #ffa319;
+  --icon-brand-dark: #fd8c0b;
+  --icon-link: #007de3;
+  --icon-success-dark: #33c165;
+  --icon-error: #ff544b;
+  --icon-warning: #cd7f00;
+  --icon-info-main: #449aff;
+
+  --button-start: #fc8507;
+  --button-end: #ffa218;
+  --controls-selected: #fc8507;
+  --controls-hover-orange: #ff9741;
+  --controls-default-gray: #4e4e4e;
+  --controls-hover-gray: #7d7c7c;
+  --controls-disabled: #1f2020;
+  --controls-icon-selected: #eae8e8;
+  --controls-icon-disabled: #434242;
+
+  --stroke-border: #4e4e4e;
+  --stroke-border-light: #494848;
+  --stroke-divider-light: #434242;
+  --stroke-border-dark: #696868;
+  --stroke-border-hover: #7d7c7c;
+  --stroke-border-brand: #df7400;
+  --stroke-border-error: #ff544b;
+  --stroke-border-info: #64a8ff;
+  --background-wobbler-purple: #362f4a;
+  --background-wobbler-red: #3e1b1b;
+  --background-wobbler-green: #344020;
+  --background-wobbler-blue: #00315e;
+  --background-status-blue: #00315e;
+  --background-status-red: #3e1b1b;
+  --background-status-green: #344020;
+  --background-tab-fill-default: #282829;
+  --background-tab-fill-active: #3d3d3e;
+  --background-switch-circle-disabled: #7d7d7d;
+  --background-switch-bg: #5a5a5e;
+  --background-searchbar-orange-dark: #1c1c1e;
+  --background-logo-white: #fd8c0b;
+  --background-searchbar-input-white: #353535;
+  --background-tab-bg: rgba(255, 255, 255, 0.0400);
+  --background-wobbler-orange: #fff7da;
+  --background-green-light: #00be70;
+  --background-date-range: #332b0f;
+  --background-white-transparency: rgba(255, 255, 255, 0.7000);
+  --background-footer-social-bg: #1f2020;
+  --background-footer-social-hover: #434242;
+  --background-club-logo-bg: rgba(0, 0, 0, 0.9000);
+  --background-shop-rating-progress: #ffe24a;
+  --background-tab-hover: rgba(0, 0, 0, 0.1000);
+  --background-section-bg: #d2d1d1;
+  --background-success-secondary: #41d172;
+  --background-banner-lp: rgba(0, 214, 129, 0.1800);
+  --background-info-dark: #00569c;
+  --background-bonus-progress: #733aff;
+  --background-brand-light: #331903;
+  --background-brand-transparent: rgba(252, 133, 7, 0.2000);
+  --background-success-dark: #007847;
+  --background-info-transparent: rgba(0, 125, 227, 0.1800);
+  --background-success-transparent: rgba(0, 214, 129, 0.1800);
+  --background-error-transparent: rgba(255, 92, 82, 0.2300);
+  --background-error-dark: #f9001e;
+  --background-warning-transparent: rgba(255, 247, 218, 0.7000);
+  --background-warning-dark: #b68a00;
+  --background-bonus-dark: #865dff;
+  --background-bonus-main: #733aff;
+  --background-bonus-light: #240069;
+  --background-bonus-transparent: rgba(134, 93, 255, 0.2000);
+  --background-neutral-main: #696868;
+  --background-neutral-dark: #919090;
+  --background-neutral-transparent: rgba(255, 255, 255, 0.1000);
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  background: var(--background-primary);
+  letter-spacing: 0;
+}
+
+.text-displays-5xl { font-size: 56px; font-weight: 700; line-height: 1.3; }
+.text-displays-4xl { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.text-displays-3xl { font-size: 40px; font-weight: 700; line-height: 1.3; }
+
+.text-desktop-h1,
+.text-h1 { font-size: 32px; font-weight: 700; line-height: 1.3; }
+.text-desktop-h2,
+.text-h2 { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.text-desktop-h3,
+.text-h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.text-desktop-h4,
+.text-h4 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.text-desktop-h5,
+.text-h5 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.text-desktop-h6,
+.text-h6 { font-size: 14px; font-weight: 700; line-height: 1.3; }
+
+.text-mobile-h1 { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.text-mobile-h2 { font-size: 22px; font-weight: 700; line-height: 1.3; }
+.text-mobile-h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.text-mobile-h4 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.text-mobile-h5 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.text-mobile-h6 { font-size: 14px; font-weight: 700; line-height: 1.3; }
+
+.text-body-md,
+.text-body-18 { font-size: 18px; font-weight: 400; line-height: 1.3; }
+.text-body-base,
+.text-body-16 { font-size: 16px; font-weight: 400; line-height: 1.4; }
+.text-body-sm,
+.text-body-14 { font-size: 14px; font-weight: 400; line-height: 1.3; }
+.text-body-xs,
+.text-body-12 { font-size: 12px; font-weight: 400; line-height: 1.3; }
+
+.text-caption-xs-bold,
+.text-caption-bold { font-size: 12px; font-weight: 700; line-height: 1.3; }
+.text-caption-xs { font-size: 12px; font-weight: 400; line-height: 1.3; }
+.text-caption-tn,
+.text-caption { font-size: 10px; font-weight: 400; line-height: 1.2; }
+.text-caption-tn-bold { font-size: 10px; font-weight: 700; line-height: 1; }
