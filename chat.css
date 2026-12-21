@@ -337,10 +337,10 @@ body {
   animation: angry-shake 420ms ease;
 }
 
-.rate:hover .face--angry .face__head,
-.rate:focus-visible .face--angry .face__head {
-  animation: angry-head-flash 2s ease;
-  transition: none;
+.rate[data-score="1"]:hover .face--angry .face__head,
+.rate[data-score="1"]:focus-visible .face--angry .face__head,
+.rate[data-score="1"][aria-checked="true"] .face--angry .face__head {
+  fill: #ff5c52;
 }
 
 .rate:hover .face--angry .face__mouth--idle,
@@ -507,12 +507,6 @@ body {
   75% { transform: scale(1.12) rotate(8deg); }
 }
 
-@keyframes angry-head-flash {
-  0%, 100% { fill: var(--rate-face-head, #ffca48); }
-  10% { fill: #ff5c52; }
-  90% { fill: #ff5c52; }
-}
-
 @keyframes blink {
   0%, 100% { transform: scaleY(1); }
   40% { transform: scaleY(0.12); }
@@ -535,9 +529,7 @@ body {
   .face--smile .face__eyes,
   .face--smile .face__mouth,
   .face--angry .face__mouth,
-  .face--love .face__mouth,
-  .rate:hover .face--angry .face__head,
-  .rate:focus-visible .face--angry .face__head {
+  .face--love .face__mouth {
     animation: none !important;
     transition: none !important;
   }
